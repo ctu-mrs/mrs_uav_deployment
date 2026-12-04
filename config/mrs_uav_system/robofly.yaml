@@ -254,11 +254,6 @@ mrs_uav_managers:
       height_check:
         enabled: false # no rangefinder
 
-mrs_uav_autostart:
-  preflight_check:
-    height_check:
-      enabled: false # no rangefinder
-
 mrs_uav_trackers:
   landoff_tracker:
     max_position_difference: 2.0 # [m]
