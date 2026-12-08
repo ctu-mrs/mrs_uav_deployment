@@ -29,7 +29,7 @@ init_window="RvizInterface"
 
 attach=true
 
-export TMUX_BIN="/usr/bin/tmux -L mrs -f /etc/ctu-mrs/tmux.conf"
+export TMUX_BIN="/usr/bin/tmux -L mrs -f $(ros2 pkg prefix --share mrs_uav_core)/config/tmux.conf"
 
 SESSION_NAME=$PROJECT_NAME
 
@@ -95,7 +95,9 @@ done
 # send commands
 for ((i=0; i < ${#cmds[*]}; i++));
 do
-  $TMUX_BIN send-keys -t $SESSION_NAME:$(($i+1)) "cd $SCRIPTPATH;${pre_input};${cmds[$i]}"
+  $TMUX_BIN send-keys -t $SESSION_NAME:$(($i+1)) "cd $SCRIPTPATH;
+${pre_input};
+${cmds[$i]}"
 done
 
 # identify the index of the init window

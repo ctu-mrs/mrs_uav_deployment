@@ -27,7 +27,7 @@ SESSION_NAME=mav
 
 # following commands will be executed first in each window
 # * do NOT put ; at the end
-pre_input="export RMW_IMPLEMENTATION=rmw_zenoh_cpp"
+pre_input='export RMW_IMPLEMENTATION=${RMW_IMPLEMENTATION:-rmw_zenoh_cpp}'
 pre_input+="; export CUSTOM_CONFIG=./config/custom_config.yaml"
 pre_input+="; export NETWORK_CONFIG=./config/network_config.yaml"
 
@@ -52,7 +52,7 @@ input=(
 '
   'kernel_log' 'tail -f /var/log/kern.log -n 100
 '
-  'zenoh' 'ros2 run rmw_zenoh_cpp rmw_zenohd
+  'zenoh' 'if [ "$RMW_IMPLEMENTATION" = "rmw_zenoh_cpp" ]; then ros2 run rmw_zenoh_cpp rmw_zenohd; else echo "RMW_IMPLEMENTATION=$RMW_IMPLEMENTATION, the zenoh router is not needed"; fi
 '
 )
 
@@ -67,7 +67,7 @@ attach=true
 ### DO NOT MODIFY BELOW ###
 ###########################
 
-export TMUX_BIN="tmux -L mrs -f /etc/ctu-mrs/tmux.conf"
+export TMUX_BIN="tmux -L mrs -f $(ros2 pkg prefix --share mrs_uav_core)/config/tmux.conf"
 
 # find the session
 FOUND=$( $TMUX_BIN ls | grep $SESSION_NAME )
