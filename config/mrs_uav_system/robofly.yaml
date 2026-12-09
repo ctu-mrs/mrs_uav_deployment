@@ -1,6 +1,4 @@
-# Platform config of the RoboFly: its motors, and its settings with the gps_baro (default, outdoor) and open_vins
-# (indoor) state estimators
-# RoboFly has no rangefinder
+# Platform config of the RoboFly
 
 motor_params:
   n_motors: 4
