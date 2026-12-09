@@ -56,7 +56,7 @@ if var1=$(cat ~/.bashrc | grep BROADCAST_IP); then
     HEADLESS=""
   fi
 
-$VIM_BIN -u "$GIT_PATH/linux-setup/submodules/profile_manager/epigen/epigen.vimrc" $HEADLESS -Ens -c "%g/BROADCAST_IP.*/norm ^/BROADCAST_IPc\$BROADCAST_IP=$ip" -c "wqa" -- ~/.bashrc
+$VIM_BIN -u "$GIT_PATH/linux-setup/submodules/profile_manager/epigen/epigen.vimrc" $HEADLESS -Ens -c "%g/BROADCAST_IP.*/norm ^/BROADCAST_IP"$'\r'"c\$BROADCAST_IP=$ip" -c "wqa" -- ~/.bashrc
 echo "BROADCAST_IP changed to $ip"
 
 else 

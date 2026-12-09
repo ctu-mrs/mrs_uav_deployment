@@ -66,7 +66,7 @@ sleep 1
 # send commands
 for ((i=0; i < ${#cmds[*]}; i++));
 do
-  tmux send-keys -t $SESSION_NAME:$(($i+1)) "cd $SCRIPTPATH;${pre_input};${cmds[$i]}"
+  tmux send-keys -t $SESSION_NAME:$(($i+1)) "cd $SCRIPTPATH;"$'\r'"${pre_input};"$'\r'"${cmds[$i]}"
 done
 
 # identify the index of the init window
