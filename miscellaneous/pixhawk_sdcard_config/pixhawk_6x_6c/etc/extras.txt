@@ -1,4 +1,4 @@
-mavlink start -d /dev/ttyS1 -b 2000000 -m custom
+mavlink start -d /dev/ttyS1 -b 2000000 -m custom -x
 
 mavlink stream -d /dev/ttyS1 -s ALTITUDE -r 5
 mavlink stream -d /dev/ttyS1 -s ATTITUDE_QUATERNION -r 100
