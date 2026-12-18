@@ -5,8 +5,8 @@ mrs_uav_managers:
     units: "LATLON" # {"UTM, "LATLON"}
 
     # MZ
-    origin_x: 50.0908246
-    origin_y: 14.6345189
+    # origin_x: 50.0908246
+    # origin_y: 14.6345189
 
     # JH
     origin_x: 50.0905466
